@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Main Page";
+}
+@model LastMusicAndVideoModel
+<style>
+    .div-custom {
+        background-color: rgba(10,100, 90, 0.7);
+        border-radius: 10px;
+        padding:20px;
+    }
+</style>
+<div class="div-custom">
+    <h1 style="color:lawngreen;">Welcome To The TrubaDure Club! (Free Audio/Video Hosting)</h1>
+    <img height="400" width="400" alt="?.." src="~/images/troubadour.png" style="display: block; margin-left: auto; margin-right: auto;" />
+    <form method="get" asp-action="Index" style="margin: 50px">
+        <div>
+            <input name="audioAndVideoName" type="text" />
+        </div>
+        <div>
+            <button type="submit">
+                SEARCH VIDEOS/AUDIOS
+            </button>
+        </div>
+    </form>
+    <h2>Found videos:</h2>
+    @foreach (var video in Model.LastVideos)
+    {
+        <div>
+            <h3>@video.Name</h3>
+            <h4>@video.CreatedAt.ToString()</h4>
+            <video height="500" width="500" preload="auto" poster="~/images/background.jpg" controls>
+                <source src="@video.VideoPath" type="video/mp4">
+            </video>
+            <form method="post">
+                <div>
+                    <input name="audioOrVideoName" type="hidden" value="@video.Name" />
+                    <input name="isVideo" type="hidden" value="True" />
+                </div>
+                <div>
+                    <button type="submit">
+                        DELETE FILE
+                    </button>
+                </div>
+            </form>
+        </div>
+        <br />
+    }
+    <h2>Found songs:</h2>
+    @foreach (var audio in Model.LastSongs)
+    {
+        <div>
+            <h3>@audio.Name</h3>
+            <h4>@audio.CreatedAt.ToString()</h4>
+            <img src="@audio.IconPath" alt="@audio.IconAlt" height="350" width="500" />
+            <audio height="150" width="500" preload="auto" poster="~/images/background.jpg" controls>
+                <source src="@(audio.AudioPath+"?v=123")" type="audio/mpeg">
+            </audio>
+            <form method="post">
+                <div>
+                    <input name="audioOrVideoName" type="hidden" value="@audio.Name" />
+                    <input name="isVideo" type="hidden" value="False" />
+                </div>
+                <div>
+                    <button type="submit">
+                        DELETE FILE
+                    </button>
+                </div>
+            </form>
+        </div>
+        <br />
+    }
+</div>

@@ -1,0 +1,49 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Post Audio/Video";
+}
+@model MusicOrVideoDTO
+<style>
+    .div-custom {
+        background-color: rgba(10,100 , 90, 0.7);
+        border-radius: 10px;
+        padding:50px;
+    }
+</style>
+<div class="div-custom">
+    <h1 style="color:lawngreen">Fill form (IconData and IconAlt only for Audio):</h1>
+    <form method="post" enctype="multipart/form-data">
+        <div>
+            <h4>Audio/Video File:</h4>
+            <input asp-for="FileData" type="file" />
+            <span asp-validation-for="FileData"></span>
+        </div>
+        <div>
+            <h4>Audio/Video Description:</h4>
+            <input asp-for="Description" type="text" />
+            <span asp-validation-for="Description"></span>
+        </div>
+        <div>
+            <h4>Is Video:</h4>
+            <input asp-for="IsVideo" type="checkbox" />
+            <span asp-validation-for="IsVideo"></span>
+        </div>
+        <div>
+            <h4>Image(for Audio) File:</h4>
+            <input asp-for="IconData" type="file" />
+            <span asp-validation-for="IconData"></span>
+        </div>
+        <div>
+            <h4>Image Description(for Audio) File:</h4>
+            <input asp-for="IconAlt" type="text" />
+            <span asp-validation-for="IconAlt"></span>
+        </div>
+        <div>
+            <button type="submit">
+                SAVE AUDIO/VIDEO
+            </button>
+        </div>
+    </form>
+</div>
